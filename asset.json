@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "western-saddle",
+  "title": "Western saddle",
+  "description": "An adjustable western saddle for Blender, with carved flaps, a deep suede seat, padded thigh rolls and a horn.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/western-saddle",
+  "tags": [
+    "1990s",
+    "horse",
+    "leather",
+    "saddle",
+    "saddlery",
+    "stitching",
+    "western"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Western saddle - Hero.blend": {
+      "size": 75210959,
+      "sha256": "da46edec6a775da070347551c061f8fed721c0af9401cb71f24fc01187e2aef1"
+    }
+  }
+}
