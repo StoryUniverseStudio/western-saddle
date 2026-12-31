@@ -1,30 +1,128 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "western-saddle",
   "title": "Western saddle",
   "description": "An adjustable western saddle for Blender, with carved flaps, a deep suede seat, padded thigh rolls and a horn.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/western-saddle",
-  "tags": [
-    "1990s",
-    "horse",
-    "leather",
-    "saddle",
-    "saddlery",
-    "stitching",
-    "western"
-  ],
+  "tags": ["1990s", "horse", "leather", "saddle", "saddlery", "stitching", "western"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Western saddle - Hero.blend": {
-      "size": 75210959,
-      "sha256": "da46edec6a775da070347551c061f8fed721c0af9401cb71f24fc01187e2aef1"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "western-saddle", "name": "Western saddle", "offer": {"kind": "node_group", "name": "Western saddle"}, "settings": {"Seed": 1}},
+    {
+      "id": "plain-western-saddle",
+      "name": "Plain western saddle",
+      "offer": {"kind": "node_group", "name": "Western saddle"},
+      "settings": {"Seed": 2, "Embroidery": false, "Frill": 0.0, "Thigh rolls": 0.55, "Seat length": 0.46, "Fender length": 0.52}
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Western saddle",
+        "kind": "node_group",
+        "file": "Western saddle.blend",
+        "settings": [
+          {
+            "name": "Part",
+            "type": "choice",
+            "default": "Whole",
+            "choices": ["Whole", "Seat", "Thigh rolls", "Frill", "Horn", "Flaps", "Skirts", "Fenders", "Fleece"],
+            "description": "All of it, or one part, so that each can be its own object"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Seat length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.445,
+            "min": 0.36,
+            "max": 0.54,
+            "description": "From the front of the seat to the back"
+          },
+          {
+            "name": "Seat back",
+            "type": "number",
+            "unit": "m",
+            "default": 0.105,
+            "min": 0.04,
+            "max": 0.18,
+            "description": "How far the back of the seat stands above the lowest point"
+          },
+          {
+            "name": "Thigh rolls",
+            "type": "number",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.4,
+            "description": "How far the padded rolls stand out in front of the thighs"
+          },
+          {"name": "Horn height", "type": "number", "unit": "m", "default": 0.083, "min": 0.05, "max": 0.12},
+          {
+            "name": "Skirt depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.32,
+            "min": 0.26,
+            "max": 0.42,
+            "description": "From the spine to the bottom of the skirt"
+          },
+          {
+            "name": "Fender length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.5,
+            "min": 0.35,
+            "max": 0.65,
+            "description": "The part under the leg"
+          },
+          {"name": "Leather thickness", "type": "number", "unit": "m", "default": 0.0045, "min": 0.002, "max": 0.008},
+          {
+            "name": "Frill",
+            "type": "number",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.6,
+            "description": "How far its points stand out. 0 is a plain edge"
+          },
+          {"name": "Frill points", "type": "integer", "default": 20, "min": 6, "max": 50},
+          {
+            "name": "Stitch",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0062,
+            "min": 0.003,
+            "max": 0.03,
+            "description": "From one stitch to the next"
+          },
+          {"name": "Embroidery", "type": "boolean", "default": true, "description": "Vines and leaves on the seat"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different saddle for each number"},
+          {
+            "name": "Creases",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Leather that no longer lies flat"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.6, "min": 0.0, "max": 1.0},
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.4, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Tooled leather", "Smooth leather", "Black leather", "Suede", "Fleece", "Stitching", "Embroidery thread", "Vine thread"],
+        "attributes": ["UVMap", "cavity", "edge", "grime", "plain", "tone", "wear"]
+      },
+      {"name": "Western saddle", "kind": "object", "file": "Western saddle.blend"}
+    ]
   }
 }

@@ -14,12 +14,10 @@ An adjustable western saddle for Blender, with carved flaps, a deep suede seat, 
 ## Quick start
 
 1. **For an adjustable one,** open `Western saddle.blend`, or append the **Western saddle** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For the Hero file,** see [Getting the Hero file](#getting-the-hero-file). It's too big to keep in git.
-3. **For a ready-made one,** append it from the Hero, Standard or Background file.
+3. **For a common size,** use the settings under [Common sizes](#common-sizes).
 4. Replace the eight placeholder materials. The pictures here show [Tooled leather](https://github.com/StoryUniverseStudio/leather-tooled), [Suede](https://github.com/StoryUniverseStudio/suede) and [Wool](https://github.com/StoryUniverseStudio/wool), matched up in the table below.
 
 **For a finished saddle,** use [Western riding saddle](https://github.com/StoryUniverseStudio/western-riding-saddle).
-
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -44,25 +42,30 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Eight materials | See below |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "western-saddle:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
 | Western saddle | 66 × 65 × 82 cm | Carved and embroidered |
 | Plain western saddle | 68 × 66 × 84 cm | No embroidery, and a plain trim |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Western saddle |
-|---|---|---|
-| Hero | `Western saddle - Hero.blend` | 1,074,322 |
-| Standard | `Western saddle - Standard.blend` | 78,726 |
-| Background | `Western saddle - Background.blend` | 3,604 |
+| Level | Faces on Western saddle |
+||---|---|
+| Hero | 1,074,322 |
+| Standard | 78,726 |
+| Background | 3,604 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -88,20 +91,9 @@ Six point attributes, from 0 to 1, are there for your materials to use: `edge`, 
 
 It's modelled on a well-used western saddle from the 1990s. It isn't a copy of any maker's design, and the sizes are estimates.
 
-## Getting the Hero file
+## Changing the design
 
-`Western saddle - Hero.blend` is 75 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/western-saddle/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch western-saddle`. It downloads the file and checks it.
-- **Or by hand:** download `Western.saddle.-.Hero.blend` from the release, rename it to `Western saddle - Hero.blend`, and put it in this folder.
-
-## Rebuilding it
-
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -132,4 +124,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
